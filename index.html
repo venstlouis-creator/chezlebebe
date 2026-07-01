@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Hanken Grotesk',sans-serif;color:#221C16;background:#FBF5E9;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  input,textarea,select,button{font-family:inherit}
+  @keyframes floatUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Chez Le Bebe","servesCuisine":"Haitian","priceRange":"$$","image":"images/chez-le-bebe-haitian-legim.jpg","telephone":"+1-305-751-7639","email":"chezlebebe@gmail.com","address":{"@type":"PostalAddress","streetAddress":"114 NE 54th St","addressLocality":"Miami","addressRegion":"FL","postalCode":"33137","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:00"}],"areaServed":"Miami, FL"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I find authentic Haitian food in Miami?","acceptedAnswer":{"@type":"Answer","text":"Chez Le Bebe serves authentic Haitian food at 114 NE 54th St in Miami, with favorites like griot, fish, oxtail, Soup Joumou, and traditional sides."}},{"@type":"Question","name":"Does Chez Le Bebe offer catering?","acceptedAnswer":{"@type":"Answer","text":"Yes. Chez Le Bebe offers catering for events, parties, family gatherings, office meals, and celebrations."}},{"@type":"Question","name":"Where is Chez Le Bebe located?","acceptedAnswer":{"@type":"Answer","text":"Chez Le Bebe is located at 114 NE 54th St, Miami, FL 33137."}},{"@type":"Question","name":"What is griot?","acceptedAnswer":{"@type":"Answer","text":"Griot is a popular Haitian fried pork dish. The pork is seasoned, cooked until tender, then fried for a crispy outside and rich flavor."}},{"@type":"Question","name":"What is banan peze?","acceptedAnswer":{"@type":"Answer","text":"Banan peze is Haitian fried green plantain. The plantain is fried, pressed flat, then fried again until golden and crisp."}},{"@type":"Question","name":"What is pikliz?","acceptedAnswer":{"@type":"Answer","text":"Pikliz is a spicy Haitian pickled vegetable relish made with cabbage, carrots, onions, peppers, and vinegar. It is often served with fried meats and plantains."}},{"@type":"Question","name":"What is mayi moulen?","acceptedAnswer":{"@type":"Answer","text":"Mayi moulen is Haitian cornmeal cooked into a creamy, hearty dish. It can be served for breakfast or as a side with sauces and stews."}},{"@type":"Question","name":"What is legim?","acceptedAnswer":{"@type":"Answer","text":"Legim is a Haitian vegetable stew made with slow-cooked vegetables and seasoning. It is often served with rice or cornmeal."}},{"@type":"Question","name":"What is poulet en sauce?","acceptedAnswer":{"@type":"Answer","text":"Poulet en sauce is Haitian chicken simmered in a Creole-style sauce with herbs, peppers, onions, and rich seasoning."}}]}
+</script>
+</helmet>
+
+<div style="min-height:100vh;background:#FBF5E9">
+  <div style="display:none;position:absolute;width:0;height:0;overflow:hidden">
+    <x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="1px,1px"></x-import>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(251,245,233,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(34,28,22,0.1)">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a onClick="{{ goHome }}" style="display:flex;align-items:center;gap:11px;cursor:pointer;text-decoration:none">
+        <span style="display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1E4D34;color:#EBA94A;font-family:'DM Serif Display',serif;font-size:22px;line-height:1">C</span>
+        <span style="display:flex;flex-direction:column;line-height:1.05">
+          <span style="font-family:'DM Serif Display',serif;font-size:21px;color:#221C16">Chez Le Bebe</span>
+          <span style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#DB8E2A;font-weight:700">A Taste of Haiti in Miami</span>
+        </span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:26px" class="cl-desknav">
+        <a onClick="{{ goHome }}" style="cursor:pointer;font-weight:600;font-size:15px;color:#221C16;text-decoration:none">Home</a>
+        <a onClick="{{ goMenu }}" style="cursor:pointer;font-weight:600;font-size:15px;color:#221C16;text-decoration:none">Menu</a>
+        <a onClick="{{ goCatering }}" style="cursor:pointer;font-weight:600;font-size:15px;color:#221C16;text-decoration:none">Catering</a>
+        <a onClick="{{ goAbout }}" style="cursor:pointer;font-weight:600;font-size:15px;color:#221C16;text-decoration:none">About</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer;font-weight:600;font-size:15px;color:#221C16;text-decoration:none">Contact</a>
+        <a href="tel:+13057517639" style="display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:#1E4D34;text-decoration:none">☎ (305) 751-7639</a>
+        <a href="#order" style="background:#DB8E2A;color:#221C16;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;text-decoration:none">Order Online</a>
+      </nav>
+      <button onClick="{{ toggleNav }}" aria-label="Menu" class="cl-burger" style="display:none;background:#1E4D34;color:#FBF5E9;border:none;width:44px;height:44px;border-radius:11px;font-size:20px;cursor:pointer">☰</button>
+    </div>
+    <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:8px 20px 18px;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(34,28,22,0.08)">
+        <a onClick="{{ goHome }}" style="cursor:pointer;font-weight:600;padding:11px 8px;text-decoration:none;color:#221C16">Home</a>
+        <a onClick="{{ goMenu }}" style="cursor:pointer;font-weight:600;padding:11px 8px;text-decoration:none;color:#221C16">Menu</a>
+        <a onClick="{{ goCatering }}" style="cursor:pointer;font-weight:600;padding:11px 8px;text-decoration:none;color:#221C16">Catering</a>
+        <a onClick="{{ goAbout }}" style="cursor:pointer;font-weight:600;padding:11px 8px;text-decoration:none;color:#221C16">About</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer;font-weight:600;padding:11px 8px;text-decoration:none;color:#221C16">Contact</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <main style="padding-bottom:88px">
+
+  <!-- ================= HOME ================= -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Home">
+
+    <!-- HERO -->
+    <section style="position:relative;overflow:hidden;background:#1A150F">
+      <img src="images/chez-le-bebe-haitian-legim.jpg" alt="Haitian legim vegetable stew with rice and beans, fried plantains, and slaw at Chez Le Bebe in Miami" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.46">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,21,15,0.55) 0%,rgba(26,21,15,0.35) 45%,rgba(26,21,15,0.85) 100%)"></div>
+      <div style="position:relative;max-width:1100px;margin:0 auto;padding:72px 22px 64px;color:#FBF5E9">
+        <span style="display:inline-block;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#EBA94A;border:1px solid rgba(235,169,74,0.5);padding:7px 14px;border-radius:999px">Little Haiti · Miami, FL</span>
+        <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(40px,8vw,76px);line-height:1.02;margin:22px 0 0;max-width:14ch">Authentic Haitian Food in Miami</h1>
+        <p style="font-size:clamp(17px,2.4vw,21px);line-height:1.5;max-width:46ch;margin:20px 0 0;color:#F2E9D6">Taste the warmth of Haiti with fresh, flavorful dishes served daily in the heart of Miami.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:13px;margin-top:30px">
+          <a href="#order" style="background:#DB8E2A;color:#221C16;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;text-decoration:none">Order Online</a>
+          <a href="tel:+13057517639" style="background:rgba(251,245,233,0.12);border:1px solid rgba(251,245,233,0.55);color:#FBF5E9;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;text-decoration:none">Call Now</a>
+          <a href="https://maps.google.com/?q=114+NE+54th+St+Miami+FL+33137" target="_blank" style="background:transparent;border:1px solid rgba(251,245,233,0.45);color:#FBF5E9;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;text-decoration:none">Get Directions</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:15px;color:#F2E9D6">
+          <span>📍 114 NE 54th St, Miami, FL 33137</span>
+          <span>🕗 Open daily · 8 AM – 11 PM</span>
+        </div>
+        <p style="margin-top:22px;font-size:14px;letter-spacing:0.04em;color:#EBA94A;font-weight:600">Traditional Haitian favorites, cooked with bold island flavor.</p>
+      </div>
+    </section>
+
+    <!-- SIGNATURE DISHES -->
+    <section style="max-width:1160px;margin:0 auto;padding:72px 22px 20px">
+      <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#DB8E2A">Signature Plates</span>
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:12px 0 0;max-width:18ch">Haitian Favorites Made With Real Island Flavor</h2>
+      <p style="font-size:17px;line-height:1.55;max-width:60ch;margin:16px 0 0;color:#4A4036">From crispy griot to rich oxtail, fresh fish, Soup Joumou, and classic sides, Chez Le Bebe serves the dishes people come back for.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:38px">
+        <sc-for list="{{ dishes }}" as="d" hint-placeholder-count="6">
+          <article style="background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(34,28,22,0.08);box-shadow:0 8px 24px rgba(34,28,22,0.06);display:flex;flex-direction:column">
+            <sc-if value="{{ d.hasPhoto }}" hint-placeholder-val="{{ true }}">
+              <div style="width:100%;height:200px">{{ d.media }}</div>
+            </sc-if>
+            <sc-if value="{{ d.noPhoto }}" hint-placeholder-val="{{ false }}">
+              <div style="height:56px;display:grid;place-items:center;background:#F4EAD6;border-bottom:1px solid rgba(34,28,22,0.08)">
+                <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#B23A2E">Photo coming soon</span>
+              </div>
+            </sc-if>
+            <div style="padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1">
+              <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;color:#DB8E2A">{{ d.tag }}</span>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+                <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:22px">{{ d.name }}</h3>
+                <span style="font-weight:700;color:#1E4D34;font-size:16px;white-space:nowrap">{{ d.price }}</span>
+              </div>
+              <p style="font-size:14.5px;line-height:1.5;color:#4A4036;flex:1">{{ d.desc }}</p>
+              <a onClick="{{ goMenu }}" style="cursor:pointer;margin-top:6px;font-weight:700;font-size:14px;color:#DB8E2A;text-decoration:none">View Full Menu →</a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:38px">
+        <a onClick="{{ goMenu }}" style="cursor:pointer;background:#1E4D34;color:#FBF5E9;font-weight:700;font-size:16px;padding:15px 32px;border-radius:999px;text-decoration:none">View Full Menu</a>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section style="background:#1E4D34;margin-top:64px">
+      <div style="max-width:1100px;margin:0 auto;padding:66px 22px;color:#FBF5E9">
+        <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#EBA94A">Why Chez Le Bebe</span>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:12px 0 34px;max-width:20ch">A Miami Spot for Real Haitian Comfort Food</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+          <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="3">
+            <div style="background:rgba(251,245,233,0.07);border:1px solid rgba(235,169,74,0.25);border-radius:16px;padding:26px">
+              <div style="font-size:30px;margin-bottom:12px">{{ b.icon }}</div>
+              <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:23px;margin-bottom:9px;color:#EBA94A">{{ b.title }}</h3>
+              <p style="font-size:15px;line-height:1.55;color:#E9DFCB">{{ b.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOD GALLERY -->
+    <section style="max-width:1160px;margin:0 auto;padding:72px 22px 10px">
+      <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#DB8E2A">Food Gallery</span>
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:12px 0 0;max-width:20ch">Fresh Plates, Bold Flavor, Real Haitian Comfort</h2>
+      <p style="font-size:17px;line-height:1.55;max-width:62ch;margin:16px 0 0;color:#4A4036">Explore some of the dishes customers love at Chez Le Bebe — crispy griot, saucy chicken, legim, cornmeal, saltfish, rice, plantains, and fresh sides.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:38px">
+        <article style="background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(34,28,22,0.08);box-shadow:0 8px 24px rgba(34,28,22,0.06);display:flex;flex-direction:column">
+          <img src="images/menu/legim.jpg" onError="{{ imgFallback }}" alt="Haitian legim vegetable stew with white rice, fried plantains, and pikliz" style="width:100%;height:190px;object-fit:cover">
+          <div style="padding:18px;display:flex;flex-direction:column;gap:7px;flex:1">
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px">Legim · Vegetable Stew</h3>
+            <p style="font-size:14px;line-height:1.5;color:#4A4036;flex:1">A comforting Haitian vegetable stew served with white rice, fried plantains, and a fresh side of slaw.</p>
+            <div style="display:flex;gap:14px;margin-top:6px">
+              <a onClick="{{ goMenu }}" style="cursor:pointer;font-weight:700;font-size:13.5px;color:#DB8E2A;text-decoration:none">View Menu →</a>
+              <a href="#order" style="font-weight:700;font-size:13.5px;color:#1E4D34;text-decoration:none">Order Now</a>
+            </div>
+          </div>
+        </article>
+        <article style="background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(34,28,22,0.08);box-shadow:0 8px 24px rgba(34,28,22,0.06);display:flex;flex-direction:column">
+          <img src="images/menu/plantain-morue.jpg" onError="{{ imgFallback }}" alt="Haitian plantain et morue, saltfish with boiled plantain and fresh salad" style="width:100%;height:190px;object-fit:cover">
+          <div style="padding:18px;display:flex;flex-direction:column;gap:7px;flex:1">
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px">Plantain et Morue · Saltfish</h3>
+            <p style="font-size:14px;line-height:1.5;color:#4A4036;flex:1">Savory saltfish served with plantain, fresh salad, onions, peppers, and a light Creole-style sauce.</p>
+            <div style="display:flex;gap:14px;margin-top:6px">
+              <a onClick="{{ goMenu }}" style="cursor:pointer;font-weight:700;font-size:13.5px;color:#DB8E2A;text-decoration:none">View Menu →</a>
+              <a href="#order" style="font-weight:700;font-size:13.5px;color:#1E4D34;text-decoration:none">Order Now</a>
+            </div>
+          </div>
+        </article>
+        <article style="background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(34,28,22,0.08);box-shadow:0 8px 24px rgba(34,28,22,0.06);display:flex;flex-direction:column">
+          <img src="images/menu/mayi-moulen.jpg" onError="{{ imgFallback }}" alt="Mayi moulen Haitian cornmeal served on a white plate" style="width:100%;height:190px;object-fit:cover">
+          <div style="padding:18px;display:flex;flex-direction:column;gap:7px;flex:1">
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px">Mayi Moulen · Cornmeal</h3>
+            <p style="font-size:14px;line-height:1.5;color:#4A4036;flex:1">Creamy Haitian cornmeal cooked into a smooth, hearty dish with savory seasoning and homestyle flavor.</p>
+            <div style="display:flex;gap:14px;margin-top:6px">
+              <a onClick="{{ goMenu }}" style="cursor:pointer;font-weight:700;font-size:13.5px;color:#DB8E2A;text-decoration:none">View Menu →</a>
+              <a href="#order" style="font-weight:700;font-size:13.5px;color:#1E4D34;text-decoration:none">Order Now</a>
+            </div>
+          </div>
+        </article>
+        <article style="background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(34,28,22,0.08);box-shadow:0 8px 24px rgba(34,28,22,0.06);display:flex;flex-direction:column">
+          <img src="images/menu/poisson-frit.jpg" onError="{{ imgFallback }}" alt="Whole Haitian fried fish with fried plantains, fresh salad, lime, and pikliz" style="width:100%;height:190px;object-fit:cover">
+          <div style="padding:18px;display:flex;flex-direction:column;gap:7px;flex:1">
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:20px">Poisson Frit · Fried Fish</h3>
+            <p style="font-size:14px;line-height:1.5;color:#4A4036;flex:1">Whole fried fish seasoned Haitian-style, served with fried plantains, pikliz, lime, and fresh salad.</p>
+            <div style="display:flex;gap:14px;margin-top:6px">
+              <a onClick="{{ goMenu }}" style="cursor:pointer;font-weight:700;font-size:13.5px;color:#DB8E2A;text-decoration:none">View Menu →</a>
+              <a href="#order" style="font-weight:700;font-size:13.5px;color:#1E4D34;text-decoration:none">Order Now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENU PREVIEW -->
+    <section style="max-width:1160px;margin:0 auto;padding:72px 22px 10px">
+      <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#DB8E2A">The Menu</span>
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:12px 0 0;max-width:22ch">Explore Breakfast, Main Plates, Sides, and Drinks</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:34px">
+        <sc-for list="{{ menuPreview }}" as="c" hint-placeholder-count="5">
+          <div style="background:#fff;border:1px solid rgba(34,28,22,0.08);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px">
+            <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:21px">{{ c.name }}</h3>
+            <p style="font-size:14px;line-height:1.5;color:#4A4036;flex:1">{{ c.blurb }}</p>
+            <a onClick="{{ c.select }}" style="cursor:pointer;font-weight:700;font-size:14px;color:#DB8E2A;text-decoration:none">See Menu →</a>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- CATERING PROMO -->
+    <section style="max-width:1160px;margin:0 auto;padding:60px 22px">
+      <div style="position:relative;overflow:hidden;border-radius:22px;background:#221C16;color:#FBF5E9;display:grid;grid-template-columns:1.1fr 0.9fr">
+        <div style="padding:46px 38px">
+          <span style="display:inline-block;background:#B23A2E;color:#fff;font-weight:700;font-size:12px;letter-spacing:0.06em;padding:7px 14px;border-radius:999px">Limited Time · 25% Off Catering Events</span>
+          <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:18px 0 0;max-width:18ch">Bring Haitian Flavor to Your Next Event</h2>
+          <p style="font-size:16px;line-height:1.55;max-width:52ch;margin:16px 0 0;color:#E9DFCB">Planning a party, family gathering, church event, office lunch, or special celebration? Chez Le Bebe can help you serve food your guests will remember.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+            <a onClick="{{ goCatering }}" style="cursor:pointer;background:#DB8E2A;color:#221C16;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none">Request Catering</a>
+            <a href="tel:+13057517639" style="cursor:pointer;border:1px solid rgba(251,245,233,0.5);color:#FBF5E9;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none">Call for Catering</a>
+          </div>
+        </div>
+        <div style="position:relative;min-height:240px">
+          <div style="position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#2C6B49,#1E4D34);color:#EBA94A;text-align:center;padding:20px">
+            <span><span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;display:block;opacity:0.8">CATERING_IMAGE</span><span style="font-family:'DM Serif Display',serif;font-size:20px;color:#FBF5E9">Add your catering photo</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section style="background:#F4EAD6;border-top:1px solid rgba(34,28,22,0.07)">
+      <div style="max-width:1100px;margin:0 auto;padding:64px 22px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center">
+        <div>
+          <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#DB8E2A">Find Us</span>
+          <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,4.6vw,42px);margin:12px 0 22px">Visit Chez Le Bebe in Miami</h2>
+          <div style="display:flex;flex-direction:column;gap:13px;font-size:16px;color:#221C16">
+            <div><strong style="color:#1E4D34">Address</strong><br>114 NE 54th St, Miami, FL 33137</div>
+            <div><strong style="color:#1E4D34">Phone</strong><br><a href="tel:+13057517639" style="color:#221C16;text-decoration:none">(305) 751-7639</a></div>
+            <div><strong style="color:#1E4D34">Hours</strong><br>Monday – Sunday · 8 AM – 11 PM</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:24px">
+            <a href="tel:+13057517639" style="background:#1E4D34;color:#FBF5E9;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none">Call Now</a>
+            <a href="https://maps.google.com/?q=114+NE+54th+St+Miami+FL+33137" target="_blank" style="border:1px solid rgba(34,28,22,0.3);color:#221C16;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none">Get Directions</a>
+            <a href="#order" style="background:#DB8E2A;color:#221C16;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none">Order Online</a>
+          </div>
+        </div>
+        <div style="border-radius:18px;overflow:hidden;min-height:300px;border:1px solid rgba(34,28,22,0.12);display:grid;place-items:center;background:repeating-linear-gradient(45deg,#E7DBC2,#E7DBC2 14px,#EFE5CE 14px,#EFE5CE 28px);color:#1E4D34;text-align:center;padding:20px">
+          <span><span style="font-size:28px">📍</span><br><strong style="font-family:'DM Serif Display',serif;font-size:20px">Google Map</strong><br><span style="font-size:13px;color:#4A4036">Embed map of 114 NE 54th St, Miami</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="max-width:820px;margin:0 auto;padding:72px 22px 30px">
+      <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#DB8E2A">FAQ</span>
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(28px,4.6vw,42px);margin:12px 0 28px">Questions People Ask About Chez Le Bebe</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+          <div style="background:#fff;border:1px solid rgba(34,28,22,0.1);border-radius:14px;overflow:hidden">
+            <button onClick="{{ f.toggle }}" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 22px;display:flex;justify-content:space-between;gap:14px;align-items:center">
+              <span style="font-family:'DM Serif Display',serif;font-size:18px;color:#221C16">{{ f.q }}</span>
+              <span style="color:#DB8E2A;font-size:22px;font-weight:700">{{ f.sign }}</span>
+            </button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+              <p style="padding:0 22px 22px;font-size:15.5px;line-height:1.6;color:#4A4036">{{ f.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ================= MENU ================= -->
+  <sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Menu">
+    <section style="background:#1E4D34;color:#FBF5E9">
+      <div style="max-width:1000px;margin:0 auto;padding:60px 22px 50px">
+        <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#EBA94A">The Menu</span>
+        <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,6vw,56px);margin:12px 0 0">Chez Le Bebe Haitian Menu</h1>
+        <p style="font-size:17px;line-height:1.55;max-width:60ch;margin:16px 0 0;color:#E9DFCB">Explore Haitian breakfast, traditional main plates, sides, desserts, and drinks made with the rich flavor of the island.</p>
+      </div>
+    </section>
+    <div style="position:sticky;top:71px;z-index:20;background:#FBF5E9;border-bottom:1px solid rgba(34,28,22,0.1)">
+      <div style="max-width:1000px;margin:0 auto;padding:12px 14px;display:flex;gap:8px;overflow-x:auto">
+        <sc-for list="{{ catNav }}" as="c" hint-placeholder-count="5">
+          <button onClick="{{ c.select }}" style="white-space:nowrap;border:1px solid rgba(34,28,22,0.18);cursor:pointer;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;background:{{ c.bg }};color:{{ c.fg }}">{{ c.name }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <section style="max-width:880px;margin:0 auto;padding:38px 22px 10px">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,4.6vw,38px);color:#1E4D34;margin-bottom:6px">{{ activeCatName }}</h2>
+      <div style="height:3px;width:60px;background:#DB8E2A;border-radius:2px;margin-bottom:8px"></div>
+      <p style="font-size:14.5px;line-height:1.5;color:#7A6E5D;max-width:60ch;margin-bottom:20px">Our menu is a culinary journey through the heart of Haiti, where every dish tells a story of the island.</p>
+      <div style="display:grid;grid-template-columns:{{ menuGridCols }};gap:6px 44px">
+        <sc-for list="{{ activeItems }}" as="it" hint-placeholder-count="8">
+          <div style="padding:15px 0;border-bottom:1px dashed rgba(34,28,22,0.16)">
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <h3 style="font-size:16.5px;font-weight:700;color:#221C16">{{ it.name }}</h3>
+              <sc-if value="{{ it.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#B23A2E;background:rgba(178,58,46,0.1);padding:3px 8px;border-radius:999px;white-space:nowrap">{{ it.note }}</span></sc-if>
+              <span style="flex:1;border-bottom:1.5px dotted rgba(34,28,22,0.28);transform:translateY(-4px)"></span>
+              <span style="font-weight:700;color:#1E4D34;white-space:nowrap;font-size:16px">{{ it.price }}</span>
+            </div>
+            <sc-if value="{{ it.hasDesc }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;line-height:1.5;color:#7A6E5D;margin-top:5px;max-width:52ch">{{ it.desc }}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:28px">
+        <a href="#order" style="background:#DB8E2A;color:#221C16;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;text-decoration:none">Order Online</a>
+        <a href="tel:+13057517639" style="border:1px solid rgba(34,28,22,0.3);color:#221C16;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;text-decoration:none">Call to Order</a>
+      </div>
+      <p style="margin-top:22px;font-size:13.5px;color:#7A6E5D;font-style:italic">Prices and availability may change. Please call to confirm.</p>
+    </section>
+    <section style="max-width:1000px;margin:0 auto;padding:30px 22px 20px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+        <img src="images/menu/legim.jpg" onError="{{ imgFallback }}" alt="Haitian legim vegetable stew with white rice, fried plantains, and pikliz" style="border-radius:14px;height:180px;width:100%;object-fit:cover">
+        <img src="images/menu/poisson-frit.jpg" onError="{{ imgFallback }}" alt="Whole Haitian fried fish with fried plantains, fresh salad, lime, and pikliz" style="border-radius:14px;height:180px;width:100%;object-fit:cover">
+        <img src="images/menu/mayi-moulen.jpg" onError="{{ imgFallback }}" alt="Mayi moulen Haitian cornmeal served on a white plate" style="border-radius:14px;height:180px;width:100%;object-fit:cover">
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ================= CATERING ================= -->
+  <sc-if value="{{ isCatering }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Catering">
+    <section style="position:relative;overflow:hidden;background:#1A150F;color:#FBF5E9">
+      <img src="images/chez-le-bebe-morue-plantain-miami.jpg" alt="Haitian saltfish and plantain catering plate with fresh vegetables at Chez Le Bebe in Miami" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.4">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,21,15,0.6),rgba(26,21,15,0.9))"></div>
+      <div style="position:relative;max-width:1000px;margin:0 auto;padding:66px 22px">
+        <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#EBA94A">Catering · Miami</span>
+        <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,6vw,56px);margin:12px 0 0;max-width:16ch">Haitian Catering for Miami Events</h1>
+        <p style="font-size:18px;line-height:1.55;max-width:56ch;margin:16px 0 0;color:#F2E9D6">Serve your guests the food they remember. Chez Le Bebe offers Haitian favorites like griot, poulet en sauce, legim, rice and beans, fried plantains, and fresh sides for family gatherings, office meals, church events, birthdays, and celebrations.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
+          <a href="tel:+13057517639" style="background:#DB8E2A;color:#221C16;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none">Call for Catering</a>
+          <a href="#catering-form" style="border:1px solid rgba(251,245,233,0.5);color:#FBF5E9;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none">Request Catering</a>
+        </div>
+      </div>
+    </section>
+    <section style="max-width:1100px;margin:0 auto;padding:64px 22px 20px">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,4.6vw,40px);max-width:24ch">Perfect for Parties, Office Meals, and Family Gatherings</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px">
+        <sc-for list="{{ cateringCats }}" as="c" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid rgba(34,28,22,0.08);border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="position:relative;height:150px;background:linear-gradient(135deg,#2C6B49,#1E4D34)">
+              <image-slot id="{{ c.slotId }}" shape="rect" src="{{ c.img }}" placeholder="{{ c.slotLabel }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+              <span style="position:absolute;top:10px;left:10px;font-size:22px;background:rgba(251,245,233,0.92);width:38px;height:38px;border-radius:50%;display:grid;place-items:center">{{ c.icon }}</span>
+            </div>
+            <div style="padding:22px 24px">
+              <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;margin-bottom:7px">{{ c.title }}</h3>
+              <p style="font-size:14.5px;line-height:1.5;color:#4A4036">{{ c.text }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    <section style="max-width:1100px;margin:0 auto;padding:30px 22px">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,4.6vw,40px);margin-bottom:22px">Popular Catering Dishes</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:11px">
+        <sc-for list="{{ cateringDishes }}" as="d" hint-placeholder-count="9">
+          <span style="background:#F4EAD6;border:1px solid rgba(34,28,22,0.1);color:#221C16;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px">{{ d }}</span>
+        </sc-for>
+      </div>
+    </section>
+    <section style="max-width:1100px;margin:0 auto;padding:40px 22px">
+      <div style="background:#221C16;color:#FBF5E9;border-radius:20px;padding:42px 36px;text-align:center">
+        <span style="display:inline-block;background:#B23A2E;color:#fff;font-weight:700;font-size:12px;letter-spacing:0.06em;padding:7px 14px;border-radius:999px">Limited-Time Offer</span>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,4.4vw,40px);margin:16px 0 10px">25% Off Catering Events</h2>
+        <p style="font-size:16px;line-height:1.55;max-width:54ch;margin:0 auto;color:#E9DFCB">Get 25% off catering events for a limited time. Call Chez Le Bebe to confirm availability, package options, and event details.</p>
+        <a href="tel:+13057517639" style="display:inline-block;margin-top:22px;background:#DB8E2A;color:#221C16;font-weight:700;font-size:17px;padding:15px 30px;border-radius:999px;text-decoration:none">Call Now: (305) 751-7639</a>
+      </div>
+    </section>
+    <section id="catering-form" style="max-width:760px;margin:0 auto;padding:30px 22px 50px">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,4.6vw,38px);margin-bottom:20px">Request a Catering Quote</h2>
+      <form onSubmit="{{ noSubmit }}" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid rgba(34,28,22,0.1);border-radius:18px;padding:28px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Name<input type="text" placeholder="Your name" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Phone<input type="tel" placeholder="(305) 000-0000" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Email<input type="email" placeholder="you@email.com" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Event date<input type="date" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Number of guests<input type="number" placeholder="25" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Type of event<input type="text" placeholder="Birthday, office lunch…" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400"></label>
+        <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#4A4036">Message<textarea rows="4" placeholder="Tell us about your event" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;font-weight:400;resize:vertical"></textarea></label>
+        <button type="submit" style="grid-column:1/-1;background:#1E4D34;color:#FBF5E9;border:none;cursor:pointer;font-weight:700;font-size:16px;padding:15px;border-radius:999px">Request Catering Quote</button>
+      </form>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ================= ABOUT ================= -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="About">
+    <section style="background:#1E4D34;color:#FBF5E9">
+      <div style="max-width:900px;margin:0 auto;padding:64px 22px">
+        <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#EBA94A">Our Story</span>
+        <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(32px,5.6vw,52px);margin:12px 0 0;max-width:18ch">A Haitian Restaurant Built on Flavor and Warmth</h1>
+      </div>
+    </section>
+    <section style="max-width:900px;margin:0 auto;padding:56px 22px 10px;display:grid;gap:44px">
+      <div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,34px);color:#1E4D34;margin-bottom:12px">The Taste of Haiti in Miami</h2>
+        <p style="font-size:17px;line-height:1.65;color:#3A332A;max-width:64ch">Chez Le Bebe brings the flavor, comfort, and culture of Haitian cooking to Miami. Every plate is made to feel familiar, satisfying, and full of island soul.</p>
+      </div>
+      <img src="images/chez-le-bebe-haitian-legim.jpg" alt="Traditional Haitian legim vegetable stew with rice and fried plantains at Chez Le Bebe in Miami" style="border-radius:18px;width:100%;height:340px;object-fit:cover">
+      <div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,34px);color:#1E4D34;margin-bottom:12px">Food That Feels Like Home</h2>
+        <p style="font-size:17px;line-height:1.65;color:#3A332A;max-width:64ch">From griot and oxtail to Soup Joumou, fish, rice and beans, and fried plantains, the menu celebrates the dishes people love and remember.</p>
+      </div>
+      <div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,34px);color:#1E4D34;margin-bottom:12px">A Place to Gather</h2>
+        <p style="font-size:17px;line-height:1.65;color:#3A332A;max-width:64ch">Whether customers stop by for breakfast, lunch, dinner, takeout, or catering, Chez Le Bebe is a place for good food, family, and community.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a onClick="{{ goMenu }}" style="cursor:pointer;background:#DB8E2A;color:#221C16;font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;text-decoration:none">View the Menu</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer;border:1px solid rgba(34,28,22,0.3);color:#221C16;font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px;text-decoration:none">Visit Us</a>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ================= CONTACT ================= -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Contact">
+    <section style="max-width:1000px;margin:0 auto;padding:56px 22px 10px">
+      <span style="font-size:12px;letter-spacing:0.24em;text-transform:uppercase;font-weight:700;color:#DB8E2A">Get in Touch</span>
+      <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(34px,6vw,56px);margin:12px 0 0">Contact Chez Le Bebe</h1>
+    </section>
+    <section style="max-width:1000px;margin:0 auto;padding:34px 22px;display:grid;grid-template-columns:1fr 1fr;gap:30px">
+      <div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,32px);color:#1E4D34;margin-bottom:18px">Visit Us in Miami</h2>
+        <div style="display:flex;flex-direction:column;gap:13px;font-size:16px;color:#221C16">
+          <div><strong style="color:#1E4D34">Address</strong><br>114 NE 54th St, Miami, FL 33137</div>
+          <div><strong style="color:#1E4D34">Phone</strong><br><a href="tel:+13057517639" style="color:#221C16;text-decoration:none">(305) 751-7639</a></div>
+          <div><strong style="color:#1E4D34">Email</strong><br><a href="mailto:chezlebebe@gmail.com" style="color:#221C16;text-decoration:none">chezlebebe@gmail.com</a></div>
+          <div><strong style="color:#1E4D34">Hours</strong><br>Monday – Sunday · 8 AM – 11 PM</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+          <a href="tel:+13057517639" style="background:#1E4D34;color:#FBF5E9;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none">Call Now</a>
+          <a href="https://maps.google.com/?q=114+NE+54th+St+Miami+FL+33137" target="_blank" style="border:1px solid rgba(34,28,22,0.3);color:#221C16;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none">Get Directions</a>
+          <a href="#order" style="background:#DB8E2A;color:#221C16;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none">Order Online</a>
+          <a onClick="{{ goCatering }}" style="cursor:pointer;border:1px solid rgba(34,28,22,0.3);color:#221C16;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none">Ask About Catering</a>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,32px);color:#1E4D34;margin-bottom:18px">Send Us a Message</h2>
+        <form onSubmit="{{ noSubmit }}" style="display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid rgba(34,28,22,0.1);border-radius:18px;padding:24px">
+          <input type="text" placeholder="Name" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px">
+          <input type="tel" placeholder="Phone" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px">
+          <input type="email" placeholder="Email" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px">
+          <textarea rows="4" placeholder="Message" style="border:1px solid rgba(34,28,22,0.22);border-radius:10px;padding:12px;font-size:15px;resize:vertical"></textarea>
+          <button type="submit" style="background:#1E4D34;color:#FBF5E9;border:none;cursor:pointer;font-weight:700;font-size:16px;padding:14px;border-radius:999px">Send Message</button>
+        </form>
+      </div>
+    </section>
+    <section style="max-width:1000px;margin:0 auto;padding:20px 22px 50px">
+      <h2 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,32px);color:#1E4D34;margin-bottom:16px">Find Us</h2>
+      <div style="border-radius:18px;overflow:hidden;min-height:260px;border:1px solid rgba(34,28,22,0.12);display:grid;place-items:center;background:repeating-linear-gradient(45deg,#E7DBC2,#E7DBC2 14px,#EFE5CE 14px,#EFE5CE 28px);color:#1E4D34;text-align:center;padding:20px">
+        <span><span style="font-size:28px">📍</span><br><strong style="font-family:'DM Serif Display',serif;font-size:20px">Google Map Embed</strong><br><span style="font-size:13px;color:#4A4036">114 NE 54th St, Miami, FL 33137</span></span>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background:#221C16;color:#E9DFCB">
+    <div style="max-width:1100px;margin:0 auto;padding:48px 22px 36px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px">
+          <span style="display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1E4D34;color:#EBA94A;font-family:'DM Serif Display',serif;font-size:21px">C</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:20px;color:#FBF5E9">Chez Le Bebe</span>
+        </div>
+        <p style="font-size:14.5px;line-height:1.6;max-width:38ch;color:#C9BEA9">Authentic Haitian food in the heart of Miami — griot, oxtail, fish, Soup Joumou, breakfast, and catering for every event.</p>
+      </div>
+      <div>
+        <h3 style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#EBA94A;margin-bottom:13px">Explore</h3>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14.5px">
+          <a onClick="{{ goHome }}" style="cursor:pointer;color:#E9DFCB;text-decoration:none">Home</a>
+          <a onClick="{{ goMenu }}" style="cursor:pointer;color:#E9DFCB;text-decoration:none">Menu</a>
+          <a onClick="{{ goCatering }}" style="cursor:pointer;color:#E9DFCB;text-decoration:none">Catering</a>
+          <a onClick="{{ goAbout }}" style="cursor:pointer;color:#E9DFCB;text-decoration:none">About</a>
+          <a onClick="{{ goContact }}" style="cursor:pointer;color:#E9DFCB;text-decoration:none">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:#EBA94A;margin-bottom:13px">Visit</h3>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14.5px;color:#C9BEA9">
+          <span>114 NE 54th St<br>Miami, FL 33137</span>
+          <a href="tel:+13057517639" style="color:#E9DFCB;text-decoration:none">(305) 751-7639</a>
+          <a href="mailto:chezlebebe@gmail.com" style="color:#E9DFCB;text-decoration:none">chezlebebe@gmail.com</a>
+          <span>Mon–Sun · 8 AM – 11 PM</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(251,245,233,0.12);padding:18px 22px;text-align:center;font-size:12.5px;color:#8C816E">© {{ year }} Chez Le Bebe · Authentic Haitian Restaurant · Miami, FL</div>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="cl-mobilebar" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#221C16;border-top:1px solid rgba(235,169,74,0.3)">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr">
+      <a href="tel:+13057517639" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px;color:#FBF5E9;text-decoration:none;font-weight:700;font-size:12px"><span style="font-size:18px">☎</span>Call</a>
+      <a href="https://maps.google.com/?q=114+NE+54th+St+Miami+FL+33137" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px;color:#FBF5E9;text-decoration:none;font-weight:700;font-size:12px;border-left:1px solid rgba(251,245,233,0.12);border-right:1px solid rgba(251,245,233,0.12)"><span style="font-size:18px">📍</span>Directions</a>
+      <a href="#order" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px;background:#DB8E2A;color:#221C16;text-decoration:none;font-weight:700;font-size:12px"><span style="font-size:18px">🍽</span>Order</a>
+    </div>
+  </div>
+
+  <style>
+    @media(max-width:860px){
+      .cl-desknav{display:none !important}
+      .cl-burger{display:block !important}
+      .cl-mobilebar{display:block !important}
+      main{padding-bottom:140px !important}
+      section[style*="grid-template-columns:1.1fr 0.9fr"],
+      section > div[style*="grid-template-columns:1.1fr 0.9fr"]{grid-template-columns:1fr !important}
+    }
+    @media(max-width:760px){
+      [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important}
+      [style*="grid-template-columns:1.4fr 1fr 1fr"]{grid-template-columns:1fr !important}
+      [style*="grid-template-columns:1.1fr 0.9fr"]{grid-template-columns:1fr !important}
+    }
+  </style>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { page: 'home', nav: false, faq: 0, cat: 'Breakfast' };
+
+  go(p) {
+    this.setState({ page: p, nav: false });
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+
+  renderVals() {
+    const s = this.state;
+    const go = (p) => () => this.go(p);
+
+    const dishes = [
+      { name: 'Griot', tag: 'Fried Pork · Plat Prensipal', desc: 'Crispy Haitian fried pork, marinated with bold island seasoning and served with rice, fried plantains, pikliz, and fresh salad.', price: '$17', img: 'images/menu/griot.jpg', alt: 'Haitian griot fried pork with rice and beans, fried plantains, and fresh salad at Chez Le Bebe in Miami' },
+      { name: 'Poulet en Sauce', tag: 'Chicken · Poul', desc: 'Haitian-style chicken simmered in rich Creole sauce with peppers, onions, herbs, and traditional seasoning.', price: '$16', img: 'images/menu/poulet-en-sauce.jpg', alt: 'Haitian poulet en sauce, chicken in Creole sauce with rice, fried plantains, and pikliz' },
+      { name: 'Legim', tag: 'Main Dishes · Plat Prensipal', desc: 'Traditional Haitian vegetable stew slow-cooked with meat, vegetables, herbs, and deep homestyle flavor.', price: '$16', img: 'images/menu/legim.jpg', alt: 'Haitian legim vegetable stew with white rice, fried plantains, and pikliz at Chez Le Bebe' },
+      { name: 'Legim with Sauce Pois', tag: 'Main Dishes · Plat Prensipal', desc: 'Haitian legim served with white rice, fried plantains, pikliz, and a side of creamy bean sauce.', price: '$18', img: 'images/menu/legim-sauce-pois.jpg', alt: 'Haitian legim with white rice, fried plantains, pikliz, and a side of creamy bean sauce (sos pwa)' },
+      { name: 'Poisson Frit', tag: 'Seafood · Fwidmè', desc: 'Whole fried fish seasoned Haitian-style and served with fried plantains, pikliz, lime, and fresh salad.', price: '$25 / $35 / $50', img: 'images/menu/poisson-frit.jpg', alt: 'Whole Haitian fried fish with fried plantains, fresh salad, lime, and pikliz' },
+      { name: 'Mayi Moulen', tag: 'Sides · Akonpayman', desc: 'Creamy Haitian cornmeal with a smooth, hearty texture and warm homestyle flavor.', price: '$12', img: 'images/menu/mayi-moulen.jpg', alt: 'Mayi moulen, creamy Haitian cornmeal, served on a white plate at Chez Le Bebe in Miami' },
+      { name: 'Plantain et Morue', tag: 'Seafood · Fwidmè', desc: 'Savory saltfish prepared with peppers, onions, Creole seasoning, and served with boiled plantain and salad.', price: '$10', img: 'images/menu/plantain-morue.jpg', alt: 'Haitian plantain et morue, saltfish with boiled plantain and fresh salad at Chez Le Bebe' },
+      { name: 'Haitian Favorites Spread', tag: 'Specials · Espesyal Lakay', desc: 'A beautiful spread of Haitian favorites including griot, legim, fried fish, plantains, rice, pikliz, and house sauces.', price: 'Family Style', img: 'images/menu/table-spread.jpg', alt: 'A spread of Haitian favorites including griot, legim, fried fish, rice, plantains, pikliz, and bean sauce' },
+      { name: 'Queue de Boeuf · Oxtail', tag: 'Beef · Vyann Bèf', desc: 'Rich, tender oxtail slow-braised in a savory Creole gravy with deep island flavor.', price: '$25', img: '', comingSoon: true, alt: '' }
+    ];
+
+    const dishImgError = (e) => {
+      const p = e.currentTarget.parentElement;
+      if (p) { p.style.display = 'grid'; p.style.placeItems = 'center'; p.style.background = '#F4EAD6'; p.innerHTML = '<span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#B23A2E;font-weight:700">Photo coming soon</span>'; }
+    };
+    dishes.forEach(d => {
+      d.hasPhoto = !!d.img;
+      d.noPhoto = !d.img;
+      d.media = d.img
+        ? React.createElement('img', { src: d.img, alt: d.alt, loading: 'lazy', onError: dishImgError, style: { width: '100%', height: '200px', objectFit: 'cover', display: 'block' } })
+        : null;
+    });
+
+    const benefits = [
+      { icon: '🌶️', title: 'Authentic Haitian Taste', text: 'Bold seasonings, familiar flavors, and traditional plates inspired by Haitian home cooking.' },
+      { icon: '🍳', title: 'Breakfast, Lunch & Dinner', text: 'Stop by morning, afternoon, or evening for hearty Haitian meals and everyday favorites.' },
+      { icon: '🎉', title: 'Catering for Events', text: 'Bring Haitian flavor to family events, office gatherings, parties, and celebrations.' }
+    ];
+
+    const menu = [
+      { name: 'Petit Déjeuner / Breakfast', items: [
+        { name: 'Mais et Morue · Cornmeal & Saltfish', price: '$12', desc: 'Traditional Haitian cornmeal porridge served with seasoned and sautéed saltfish.' },
+        { name: 'Spaghetti', price: '$12', desc: 'Our unique, flavorful take on spaghetti, mixed with savory seasonings and sliced meat.' },
+        { name: 'Plantain et Morue · Saltfish & Plantain', price: '$10', desc: 'A combination of seasoned codfish and prepared plantain, fried or boiled.' },
+        { name: 'Croissant', price: '$3', desc: 'A classic buttery, baked pastry.' },
+        { name: 'Croissant, Jambon et Fromage · Ham & Cheese Croissant', price: '$5', desc: 'A croissant filled with sliced ham and melted cheese.' },
+        { name: 'Croissant Jambon, Neuf et Fromage · Ham, Egg & Cheese Croissant', price: '$7', desc: 'A croissant filled with ham, egg, and cheese.' }
+      ]},
+      { name: 'Main Course', items: [
+        { name: 'Poulet · Chicken', price: '$16', desc: 'Flavorful chicken infused with our signature épis house blend, served griot-fried or in a rich, fragrant Creole sauce.' },
+        { name: 'Griot · Fried Pork', price: '$17', desc: 'Our acclaimed national dish — tender pork marinated in citrus and spices, then double-cooked to a perfect golden crisp.' },
+        { name: 'Dinde · Turkey', price: '$17', desc: 'Succulent turkey prepared with our traditional spices, slow-simmered or pan-fried for a delicious crust.' },
+        { name: 'Poisson · Fish', price: '$25 / $35 / $50', desc: 'A substantial, perfectly seasoned whole fish or cut, served crispy fried or grilled to perfection.' },
+        { name: 'Cabrit · Goat', price: '$24', desc: 'Rich goat meat, marinated and slow-cooked in a savory stew or pan-fried for intense, tender flavor.' },
+        { name: 'Legume · Vegetable Stew', price: '$16', desc: 'A thick, satisfying stew of mixed root vegetables and greens, cooked down with smoked meat into a deep, velvety sauce.' },
+        { name: 'Queue de Boeuf · Oxtail', price: '$25', desc: 'Oxtail slow-braised for hours until it falls apart in a rich, aromatic, deeply savory gravy.' },
+        { name: 'Bouillon · Haitian Stew Soup', price: '$15', note: 'Saturday only', desc: 'A nourishing, chunky soup packed with tender meat, starchy root vegetables, and fresh greens in a savory broth.' },
+        { name: 'Soup Joumou · Pumpkin Soup', price: '$15', note: 'Sunday only', desc: 'The famous Independence soup — a creamy, fragrant purée of Caribbean squash, beef, and vibrant vegetables.' },
+        { name: 'Soupe Giraumon', price: '$15', desc: 'Velvety smooth and subtly sweet pumpkin soup — pure Caribbean comfort in a bowl.' },
+        { name: 'Pintade · Guinea Chicken', price: '$30', note: 'Sunday only', desc: 'A weekend treat — guinea fowl, richer and deeper in flavor than regular chicken.' },
+        { name: 'Lambi · Conch', price: '$30', note: 'Sunday only', desc: 'Tender conch, expertly prepared in a flavorful Haitian stew.' },
+        { name: 'Lam Veritab Ak Taza · Breadfruit with King Fish', price: '$22', desc: 'Breadfruit (veritab) prepared and served with chunks of king fish (taza), fried or in a sauce.' }
+      ]},
+      { name: 'Appetizers & Desserts', items: [
+        { name: 'Acra · Malanga Fritters', price: '$2', desc: 'Crispy, savory fritters made from grated malanga root — a delicious crunch.' },
+        { name: 'Ice Cream', price: '$5', desc: 'Frozen sweetened dessert.' },
+        { name: 'Pain Patate · Sweet Potato Pudding', price: '$5', desc: 'A moist, spiced pudding made from sweet potatoes, baked in the traditional style.' }
+      ]},
+      { name: 'Accompagnement / Sides', items: [
+        { name: 'Riz et Pois · Rice & Beans', price: '$5', desc: 'Classic Haitian rice simmered with beans and seasoning.' },
+        { name: 'Riz Blanc · White Rice', price: '$5', desc: 'Fluffy steamed white rice.' },
+        { name: 'Haitian Macaroni', price: '$5', note: 'Sunday only', desc: 'Creamy, seasoned Haitian-style macaroni.' },
+        { name: 'Banane Peze · Fried Plantain', price: '$3', desc: 'Twice-fried green plantains, crisp on the outside and tender within.' },
+        { name: 'Ble · Bulgar Wheat', price: '$5', desc: 'Wholesome bulgar wheat, seasoned to perfectly soak up the rich flavors of your entrée.' },
+        { name: 'Diri Djon Djon', price: '$5', note: 'Sunday only', desc: 'Haitian black mushroom rice with its signature deep, earthy flavor.' },
+        { name: 'Tossed Salad', price: '$5', desc: 'A fresh garden salad of lettuce, tomato, onion, and carrot.' },
+        { name: 'Veritab · Fried Breadfruit', price: '$5', desc: 'Golden fried breadfruit, a starchy island favorite.' }
+      ]},
+      { name: 'Drinks', items: [
+        { name: 'Coca-Cola', price: '$2' }, { name: 'Sprite', price: '$2' }, { name: 'Pepsi', price: '$2' },
+        { name: 'Diet Coke', price: '$2' }, { name: 'Mistic', price: '$3' }, { name: 'Bottle Coke', price: '$3' },
+        { name: 'Cola', price: '$2.50' }, { name: 'Malta', price: '$2.50' }, { name: 'Eau · Water', price: '$2' },
+        { name: 'Gatorade', price: '$3' }, { name: 'Perrier', price: '$4' }
+      ]}
+    ];
+
+    const active = menu.find(c => c.name === s.cat) || menu[0];
+    const catNav = menu.map(c => ({
+      name: c.name,
+      bg: c.name === s.cat ? '#1E4D34' : '#fff',
+      fg: c.name === s.cat ? '#FBF5E9' : '#221C16',
+      select: () => this.setState({ cat: c.name })
+    }));
+    const activeItems = active.items.map(it => ({
+      name: it.name, price: it.price, note: it.note || '', hasNote: !!it.note,
+      desc: it.desc || '', hasDesc: !!it.desc
+    }));
+    const twoCol = active.items.length > 5;
+
+    const menuPreview = [
+      { name: 'Breakfast', blurb: 'Cornmeal & saltfish, spaghetti, croissants, and morning Haitian classics.', cat: 'Breakfast' },
+      { name: 'Main Course', blurb: 'Griot, chicken, fish, oxtail, goat, and traditional stews.', cat: 'Main Course' },
+      { name: 'Appetizers & Desserts', blurb: 'Acra fritters, sweet potato pudding, and ice cream.', cat: 'Appetizers & Desserts' },
+      { name: 'Sides', blurb: 'Rice & beans, fried plantains, diri djon djon, and more.', cat: 'Sides' },
+      { name: 'Drinks', blurb: 'Sodas, Malta, Perrier, water, and Gatorade.', cat: 'Drinks' }
+    ].map(c => ({ name: c.name, blurb: c.blurb, select: () => { this.setState({ cat: c.cat }); this.go('menu'); } }));
+
+    const cateringCats = [
+      { icon: '👪', title: 'Family Celebrations', text: 'Generous trays of Haitian favorites for reunions, holidays, and milestones.', slotId: 'cater-family', slotLabel: 'Drop an image — family gathering', img: 'images/cater-family.jpg' },
+      { icon: '💼', title: 'Office Lunches', text: 'Bring something different to the team with hearty, satisfying island meals.', slotId: 'cater-office', slotLabel: 'Drop an image — office lunch', img: 'images/cater-office.jpg' },
+      { icon: '⛪', title: 'Church & Community Events', text: 'Feed a crowd with food that brings people together around the table.', slotId: 'cater-church', slotLabel: 'Drop an image — community event', img: 'images/cater-church.jpg' },
+      { icon: '🎂', title: 'Birthdays & Special Occasions', text: 'Make any celebration memorable with bold, flavorful Haitian plates.', slotId: 'cater-birthday', slotLabel: 'Drop an image — celebration', img: 'images/cater-birthday.jpg' }
+    ];
+    const cateringDishes = ['Griot', 'Chicken', 'Fish', 'Oxtail', 'Goat', 'Rice and Beans', 'Fried Plantains', 'Soup Joumou', 'Sides and Drinks'];
+
+    const faqData = [
+      { q: 'Where can I find authentic Haitian food in Miami?', a: 'Chez Le Bebe serves authentic Haitian food at 114 NE 54th St in Miami, with favorites like griot, fish, oxtail, Soup Joumou, and traditional sides.' },
+      { q: 'Does Chez Le Bebe serve griot?', a: 'Yes. Chez Le Bebe serves griot, a classic Haitian fried pork dish prepared with bold seasoning and traditional flavor.' },
+      { q: 'Does Chez Le Bebe offer catering?', a: 'Yes. Chez Le Bebe offers catering for events, parties, family gatherings, office meals, and celebrations. Call the restaurant to discuss your catering needs.' },
+      { q: 'What kind of food does Chez Le Bebe serve?', a: 'Chez Le Bebe serves Haitian food, including breakfast plates, main courses, fried meats, stews, fish, soups, sides, desserts, and drinks.' },
+      { q: 'Where is Chez Le Bebe located?', a: 'Chez Le Bebe is located at 114 NE 54th St, Miami, FL 33137.' },
+      { q: 'How do I order from Chez Le Bebe?', a: 'Call Chez Le Bebe or use the online ordering link if available. Please verify the ordering link before placing your order.' },
+      { q: 'What is griot?', a: 'Griot is a popular Haitian fried pork dish. The pork is seasoned, cooked until tender, then fried for a crispy outside and rich flavor.' },
+      { q: 'What is banan peze?', a: 'Banan peze is Haitian fried green plantain. The plantain is fried, pressed flat, then fried again until golden and crisp.' },
+      { q: 'What is pikliz?', a: 'Pikliz is a spicy Haitian pickled vegetable relish made with cabbage, carrots, onions, peppers, and vinegar. It is often served with fried meats and plantains.' },
+      { q: 'What is mayi moulen?', a: 'Mayi moulen is Haitian cornmeal cooked into a creamy, hearty dish. It can be served for breakfast or as a side with sauces and stews.' },
+      { q: 'What is legim?', a: 'Legim is a Haitian vegetable stew made with slow-cooked vegetables and seasoning. It is often served with rice or cornmeal.' },
+      { q: 'What is poulet en sauce?', a: 'Poulet en sauce is Haitian chicken simmered in a Creole-style sauce with herbs, peppers, onions, and rich seasoning.' }
+    ];
+    const faqs = faqData.map((f, i) => ({
+      q: f.q, a: f.a, open: s.faq === i, sign: s.faq === i ? '–' : '+',
+      toggle: () => this.setState({ faq: s.faq === i ? -1 : i })
+    }));
+
+    return {
+      page: s.page,
+      isHome: s.page === 'home', isMenu: s.page === 'menu', isCatering: s.page === 'catering',
+      isAbout: s.page === 'about', isContact: s.page === 'contact',
+      navOpen: s.nav, toggleNav: () => this.setState({ nav: !s.nav }),
+      goHome: go('home'), goMenu: go('menu'), goCatering: go('catering'), goAbout: go('about'), goContact: go('contact'),
+      dishes, benefits, catNav, activeItems, activeCatName: active.name,
+      menuGridCols: (active.items.length > 5) ? 'repeat(auto-fill,minmax(330px,1fr))' : '1fr',
+      menuPreview, cateringCats, cateringDishes, faqs,
+      noSubmit: (e) => { e.preventDefault(); },
+      imgFallback: (e) => { const el = e.currentTarget; el.onerror = null; el.style.display = 'none'; },
+      year: new Date().getFullYear()
+    };
+  }
+}
+</script>
+</body>
+</html>
